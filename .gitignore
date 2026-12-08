@@ -1,0 +1,29 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Strumenti ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Packaging (PyInstaller) ---
+build/
+dist/
+
+# --- Privacy: documenti reali dell'utente, MAI nel repository ---
+tests/fixtures/real/
+*_anon.*
+
+# --- Sorgenti grezze dei dizionari (si committano solo i file normalizzati) ---
+resources/dictionaries/_raw/
+
+# --- IDE / sistema ---
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
