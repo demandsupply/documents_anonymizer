@@ -35,3 +35,34 @@ def texts(detect):
         return [e.text for e in detect(recognizer, text, language, date_order)[0]]
 
     return _texts
+
+
+@pytest.fixture
+def analyze(resources):
+    """Esegue l'analisi completa su un documento fatto di blocchi di testo."""
+
+    def _analyze(*texts, language=Language.IT, overrides=(), blocks=None, **option_args):
+        from pathlib import Path
+
+        from anonimizzatore.core.categories import ALL_PERSONAL_DATA
+        from anonimizzatore.core.detection.engine import detect
+        from anonimizzatore.core.models import DocumentIR, FileFormat
+
+        if blocks is None:
+            blocks = [TextBlock(f"b{i}", t, BlockKind.BODY, "") for i, t in enumerate(texts)]
+        option_args.setdefault("categories", set(ALL_PERSONAL_DATA))
+        options = AnonymizationOptions(**option_args)
+        ir = DocumentIR(Path("doc.txt"), FileFormat.TXT, language, blocks)
+        return detect(ir, options, resources, overrides)
+
+    return _analyze
+
+
+@pytest.fixture
+def found(analyze):
+    """Analisi completa: coppie (testo, categoria) delle entità trovate."""
+
+    def _found(*texts, **kwargs):
+        return [(e.text, str(e.category)) for e in analyze(*texts, **kwargs).entities]
+
+    return _found

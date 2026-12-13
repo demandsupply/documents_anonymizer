@@ -37,7 +37,7 @@ DEFAULT_UNITS = (
     "kg", "g", "t", "l", "ml", "m", "km", "m²", "mq", "m2", "pz", "pezzi", "pezzo", "unità",
     "ore", "ora", "h", "giorni", "giorno", "mesi", "mese", "anni", "anno", "persone", "persona",
     "dipendenti", "dipendente", "units", "unit", "pcs", "hours", "hour", "days", "day",
-    "months", "month", "years", "year", "employees", "employee",
+    "months", "month", "years", "year", "employees", "employee", "people",
 )  # fmt: skip
 PERCENT_SIGNS = (r"%", r"per\s?cento", r"percento", r"percent", r"per\s+cent")
 

@@ -1,0 +1,30 @@
+{"text": "Il sottoscritto Mario Rossi, nato a Bra il 15/03/1985, dichiara quanto segue.", "entities": [{"text": "Mario Rossi", "category": "persona"}, {"text": "Bra", "category": "luogo"}, {"text": "15/03/1985", "category": "data"}]}
+{"text": "La società Rossi Impianti S.r.l., con sede in Via Garibaldi 12, 20121 Milano (MI), P.IVA 01234560157.", "entities": [{"text": "Rossi Impianti S.r.l.", "category": "azienda"}, {"text": "Via Garibaldi 12", "category": "indirizzo"}, {"text": "20121", "category": "cap"}, {"text": "Milano (MI)", "category": "luogo"}, {"text": "01234560157", "category": "partita_iva"}]}
+{"text": "Per informazioni scrivere a giulia.bianchi@example.it o chiamare il 333 1234567.", "entities": [{"text": "giulia.bianchi@example.it", "category": "email"}, {"text": "333 1234567", "category": "telefono"}]}
+{"text": "Gentile Dott.ssa Anna Ferraro, le confermo l'appuntamento di lunedì 3 marzo 2025.", "entities": [{"text": "Anna Ferraro", "category": "persona"}, {"text": "lunedì 3 marzo 2025", "category": "data"}]}
+{"text": "Il pagamento di € 1.250,00 va effettuato sull'IBAN IT60X0542811101000000123456.", "entities": [{"text": "€ 1.250,00", "category": "importo"}, {"text": "IT60X0542811101000000123456", "category": "iban"}]}
+{"text": "Codice fiscale del cliente: RSSMRA85T10A562S.", "entities": [{"text": "RSSMRA85T10A562S", "category": "codice_fiscale"}]}
+{"text": "La rosa è il fiore preferito di Rosa Bianchi.", "entities": [{"text": "Rosa Bianchi", "category": "persona"}]}
+{"text": "Bra in inglese significa reggiseno.", "entities": []}
+{"text": "ROSSI MARIO, residente in Corso Vittorio Emanuele II 45, Torino.", "entities": [{"text": "ROSSI MARIO", "category": "persona"}, {"text": "Corso Vittorio Emanuele II 45", "category": "indirizzo"}, {"text": "Torino", "category": "luogo"}]}
+{"text": "Il sig. Verdi ha versato un acconto del 30% il 12/01/2024.", "entities": [{"text": "Verdi", "category": "persona"}, {"text": "30%", "category": "percentuale"}, {"text": "12/01/2024", "category": "data"}]}
+{"text": "L'azienda conta 250 dipendenti e un fatturato di 3 milioni di euro.", "entities": [{"text": "250 dipendenti", "category": "quantita"}, {"text": "3 milioni di euro", "category": "importo"}]}
+{"text": "Spett.le Ditta Edil Costruzioni, vi inviamo il preventivo n. 2024/118.", "entities": [{"text": "Edil Costruzioni", "category": "azienda"}]}
+{"text": "Mi chiamo Luca e abito a Bologna da cinque anni.", "entities": [{"text": "Luca", "category": "persona"}, {"text": "Bologna", "category": "luogo"}]}
+{"text": "Firmato: Giovanni De Luca, Napoli, 5 maggio 2023.", "entities": [{"text": "Giovanni De Luca", "category": "persona"}, {"text": "Napoli", "category": "luogo"}, {"text": "5 maggio 2023", "category": "data"}]}
+{"text": "Il server risponde all'indirizzo 192.168.10.25 dalla versione 2.1.4.", "entities": [{"text": "192.168.10.25", "category": "ip"}]}
+{"text": "Consultare il sito https://www.comune.esempio.it/servizi per i moduli.", "entities": [{"text": "https://www.comune.esempio.it/servizi", "category": "url"}]}
+{"text": "Carta di credito 4111 1111 1111 1111, scadenza 12/27.", "entities": [{"text": "4111 1111 1111 1111", "category": "carta"}]}
+{"text": "La riunione con Francesca Russo e Paolo Conti si terrà a Firenze.", "entities": [{"text": "Francesca Russo", "category": "persona"}, {"text": "Paolo Conti", "category": "persona"}, {"text": "Firenze", "category": "luogo"}]}
+{"text": "Nel 2023 il numero di soci è cresciuto.", "entities": []}
+{"text": "Il terreno misura 1.200 mq ed è stato pagato 85 mila euro.", "entities": [{"text": "1.200 mq", "category": "quantita"}, {"text": "85 mila euro", "category": "importo"}]}
+{"text": "Tel. 06 4567 8910 - fax 06 4567 8911", "entities": [{"text": "06 4567 8910", "category": "telefono"}, {"text": "06 4567 8911", "category": "telefono"}]}
+{"text": "Il geom. Antonio Esposito ha redatto la perizia per la Beta Servizi S.p.A.", "entities": [{"text": "Antonio Esposito", "category": "persona"}, {"text": "Beta Servizi S.p.A.", "category": "azienda"}]}
+{"text": "Cara Chiara, ti scrivo da Venezia.", "entities": [{"text": "Chiara", "category": "persona"}, {"text": "Venezia", "category": "luogo"}]}
+{"text": "L'avv. Marco Galli rappresenta la signora Elena Marino.", "entities": [{"text": "Marco Galli", "category": "persona"}, {"text": "Elena Marino", "category": "persona"}]}
+{"text": "Cordiali saluti,\nSara Colombo", "entities": [{"text": "Sara Colombo", "category": "persona"}]}
+{"text": "Il contratto scade il 31 dicembre 2026 e prevede un canone di 800 euro mensili.", "entities": [{"text": "31 dicembre 2026", "category": "data"}, {"text": "800 euro", "category": "importo"}]}
+{"text": "Dati di accesso inviati a m.ricci@studio-ricci.it il 2025-02-14.", "entities": [{"text": "m.ricci@studio-ricci.it", "category": "email"}, {"text": "2025-02-14", "category": "data"}]}
+{"text": "La Valle d'Aosta e la Lombardia sono regioni del nord.", "entities": []}
+{"text": "Partecipano 12 persone, tra cui Giorgio Fontana di Bergamo.", "entities": [{"text": "12 persone", "category": "quantita"}, {"text": "Giorgio Fontana", "category": "persona"}, {"text": "Bergamo", "category": "luogo"}]}
+{"text": "Versione 1.2.3 rilasciata; protocollo n. 0234567 del 10.10.2024.", "entities": [{"text": "10.10.2024", "category": "data"}]}

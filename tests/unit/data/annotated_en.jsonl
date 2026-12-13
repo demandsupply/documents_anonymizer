@@ -1,0 +1,30 @@
+{"text": "My name is John Smith and I live in Manchester.", "entities": [{"text": "John Smith", "category": "persona"}, {"text": "Manchester", "category": "luogo"}]}
+{"text": "Please contact Mary Johnson at mary.johnson@example.com or +44 20 7946 0958.", "entities": [{"text": "Mary Johnson", "category": "persona"}, {"text": "mary.johnson@example.com", "category": "email"}, {"text": "+44 20 7946 0958", "category": "telefono"}]}
+{"text": "Acme Widgets Ltd. is located at 221B Baker Street, London NW1 6XE.", "entities": [{"text": "Acme Widgets Ltd.", "category": "azienda"}, {"text": "221B Baker Street", "category": "indirizzo"}, {"text": "London", "category": "luogo"}, {"text": "NW1 6XE", "category": "cap"}]}
+{"text": "Dear Dr. Emily Clarke, your appointment is on Monday, March 17, 2025.", "entities": [{"text": "Emily Clarke", "category": "persona"}, {"text": "Monday, March 17, 2025", "category": "data"}]}
+{"text": "The invoice total is $1,250.00, due by 04/30/2025.", "entities": [{"text": "$1,250.00", "category": "importo"}, {"text": "04/30/2025", "category": "data"}]}
+{"text": "Mr. Brown signed the contract in Boston.", "entities": [{"text": "Brown", "category": "persona"}, {"text": "Boston", "category": "luogo"}]}
+{"text": "Will Smith will attend the meeting.", "entities": [{"text": "Will Smith", "category": "persona"}]}
+{"text": "The office has 45 employees and grew 12% last year.", "entities": [{"text": "45 employees", "category": "quantita"}, {"text": "12%", "category": "percentuale"}]}
+{"text": "Wire the funds to GB82 WEST 1234 5698 7654 32 by Friday.", "entities": [{"text": "GB82 WEST 1234 5698 7654 32", "category": "iban"}]}
+{"text": "Server 10.0.0.42 runs version 3.4.1.", "entities": [{"text": "10.0.0.42", "category": "ip"}]}
+{"text": "Visit https://example.org/docs for details.", "entities": [{"text": "https://example.org/docs", "category": "url"}]}
+{"text": "Card number 5555-5555-5555-4444 expires next year.", "entities": [{"text": "5555-5555-5555-4444", "category": "carta"}]}
+{"text": "In 2023 the company doubled its revenue.", "entities": []}
+{"text": "Best regards,\nRobert Taylor", "entities": [{"text": "Robert Taylor", "category": "persona"}]}
+{"text": "Sarah Williams moved from Chicago to Seattle.", "entities": [{"text": "Sarah Williams", "category": "persona"}, {"text": "Chicago", "category": "luogo"}, {"text": "Seattle", "category": "luogo"}]}
+{"text": "Globex Corporation Inc. hired Michael Davis as CFO.", "entities": [{"text": "Globex Corporation Inc.", "category": "azienda"}, {"text": "Michael Davis", "category": "persona"}]}
+{"text": "Call (212) 555-0123 to reach the New York office.", "entities": [{"text": "(212) 555-0123", "category": "telefono"}, {"text": "New York", "category": "luogo"}]}
+{"text": "The package weighs 25 kg and costs £40.", "entities": [{"text": "25 kg", "category": "quantita"}, {"text": "£40", "category": "importo"}]}
+{"text": "Signed by Laura Martinez on 15 March 2025.", "entities": [{"text": "Laura Martinez", "category": "persona"}, {"text": "15 March 2025", "category": "data"}]}
+{"text": "It was a nice day in Nice.", "entities": [{"text": "Nice", "category": "luogo"}]}
+{"text": "Hi Kevin, the meeting moved to Thursday.", "entities": [{"text": "Kevin", "category": "persona"}]}
+{"text": "Initech LLC owes 2.5 million dollars to Hooli Inc.", "entities": [{"text": "Initech LLC", "category": "azienda"}, {"text": "2.5 million dollars", "category": "importo"}, {"text": "Hooli Inc.", "category": "azienda"}]}
+{"text": "The apartment at 42 Elm Street has 3 bedrooms.", "entities": [{"text": "42 Elm Street", "category": "indirizzo"}]}
+{"text": "Our Paris office is led by Claire Dubois.", "entities": [{"text": "Paris", "category": "luogo"}, {"text": "Claire Dubois", "category": "persona"}]}
+{"text": "Bill paid the bill on 3/4/25.", "entities": [{"text": "Bill", "category": "persona"}, {"text": "3/4/25", "category": "data"}]}
+{"text": "Contact Paris Hilton for the gala in Paris.", "entities": [{"text": "Paris Hilton", "category": "persona"}, {"text": "Paris", "category": "luogo"}]}
+{"text": "Mrs. Anderson and Mr. Thompson met in Denver.", "entities": [{"text": "Anderson", "category": "persona"}, {"text": "Thompson", "category": "persona"}, {"text": "Denver", "category": "luogo"}]}
+{"text": "The team of 8 people worked 120 hours.", "entities": [{"text": "8 people", "category": "quantita"}, {"text": "120 hours", "category": "quantita"}]}
+{"text": "Version 2.0.1 was released on 2024-11-05.", "entities": [{"text": "2024-11-05", "category": "data"}]}
+{"text": "James O'Brien lives at 10 Downing Street.", "entities": [{"text": "James O'Brien", "category": "persona"}, {"text": "10 Downing Street", "category": "indirizzo"}]}
