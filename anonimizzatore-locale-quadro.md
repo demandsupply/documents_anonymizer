@@ -175,6 +175,7 @@ App desktop per Windows, completamente offline, che sostituisce i dati personali
 - Uso personale, solo Windows, un file alla volta.
 - Cartella con exe dentro e schermata di caricamento.
 - Motore in Python, interfaccia PySide6 (Qt).
+- Due temi grafici: **Moderno** (predefinito) e **Minimal** (scala di grigi, con il diff colorato per categoria: versione "Minimal definitivo" della bozza), con selettore in basso a destra. Bozza: https://claude.ai/artifact/HVoWSn7G5aDAZvX34ZDE6Y
 - Riconoscimento solo a pattern, dizionari e regole. Niente modelli AI/ML.
 - Dati finti realistici, con JSON per nomi e luoghi e codici generati dall'app.
 - Numeri: modalità coerente o fittizia, a scelta dell'utente.

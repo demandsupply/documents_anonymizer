@@ -2,6 +2,7 @@
 
 > **Destinatario:** agente AI di sviluppo (es. Claude Code / OpenCode).
 > **Documento di riferimento:** `anonimizzatore-locale-quadro.md` (requisiti, decisioni, rischi). In caso di conflitto vale questo piano; in caso di dubbio non coperto da nessuno dei due, **fermati e chiedi all'utente**.
+> **Riferimento grafico:** bozza dell'interfaccia su https://claude.ai/artifact/HVoWSn7G5aDAZvX34ZDE6Y — pagine "Tema Moderno (predefinito)" e "Minimal definitivo". Le pagine "Tema Minimal" (sostituita da "Minimal definitivo") e "Windows 98" sono scartate: ignorarle.
 
 ---
 
@@ -142,7 +143,10 @@ anonimizzatore/
 │  └─ ui/
 │     ├─ main_window.py
 │     ├─ workers.py
-│     ├─ styles.qss
+│     ├─ theme.py               # gestione temi
+│     ├─ themes/
+│     │  ├─ modern.qss
+│     │  └─ minimal.qss
 │     ├─ pages/
 │     │  ├─ load_page.py  options_page.py  diff_page.py  save_page.py
 │     ├─ widgets/
@@ -753,7 +757,7 @@ class Preview:
 - Un blocco per riga logica; blocchi separati da `\n`. Prefissi identici a sinistra e a destra per contestualizzare: XLSX `Foglio1!B3 │ `, PDF intestazione `── Pagina N ──` prima della prima riga della pagina, DOCX `[Intestazione]`, `[Nota]`, `[Commento]` ecc.
 
 **`storage.py`** — cartella `%APPDATA%\AnonimizzatoreLocale\` (da `QStandardPaths.AppDataLocation`, ma il modulo non deve importare Qt: passare il percorso dall'app):
-- `settings.json` (`date_order`, ultimo preset, ultima cartella);
+- `settings.json` (`date_order`, `theme` = `"modern"` | `"minimal"`, default `"modern"`, ultimo preset, ultima cartella);
 - `personal_terms.json` (lista di `CustomTerm`);
 - `exclusions.json`;
 - `presets.json` (`name`, `categories`, `numeric_mode`, `clean_metadata`, `include_low_confidence`); preset predefiniti: "Tutti i dati personali", "Solo stringhe", "Solo numeri";
@@ -768,7 +772,7 @@ Ogni file ha `schema_version`; scrittura atomica (file temporaneo + `os.replace`
 
 ### Fase 11 — UI: struttura, caricamento, opzioni
 
-**`main_window.py`**: `QMainWindow` con `QStackedWidget` a 4 pagine (wizard), barra dei passi in alto (`1 Carica → 2 Opzioni → 3 Anteprima → 4 Salva`), pulsanti Indietro/Avanti, barra di stato. Menu: *File* (Apri, Esci), *Strumenti* (Liste personali, Preset, Valori fittizi → apre la cartella, Impostazioni), *Aiuto* (Informazioni, Limiti dell'anonimizzazione).
+**`main_window.py`**: `QMainWindow` con `QStackedWidget` a 4 pagine (wizard), barra dei passi in alto (`1 Carica → 2 Opzioni → 3 Anteprima → 4 Salva`), pulsanti Indietro/Avanti, barra di stato (`QStatusBar`) con a sinistra lo stato ("Pronto · nessuna connessione di rete") e **in basso a destra il selettore del tema** (`Moderno` / `Minimal`, widget permanente della barra di stato, vedi fase 13). Menu: *File* (Apri, Esci), *Strumenti* (Liste personali, Preset, Valori fittizi → apre la cartella, Impostazioni), *Aiuto* (Informazioni, Limiti dell'anonimizzazione).
 
 **`workers.py`**: `QThread` + oggetto worker con segnali `finished(result)`, `failed(message)`, `progress(int)`. Tutte le operazioni di `Session` (apertura, analisi, salvataggio) girano fuori dal thread UI; la UI mostra un indicatore di attività e disabilita i comandi.
 
@@ -796,7 +800,7 @@ Ogni file ha `schema_version`; scrittura atomica (file temporaneo + `os.replace`
 
 **`code_pane.py`** — sottoclasse di `QPlainTextEdit` in sola lettura:
 - font monospaziato (Consolas 10pt), a capo disattivato (`NoWrap`), gutter con numeri di riga (`line_gutter.py`, pattern standard "LineNumberArea");
-- evidenziazioni con `setExtraSelections`: sfondo con il colore di categoria al 35% di opacità; bassa confidenza con sottolineatura tratteggiata; entità selezionata con bordo più scuro;
+- evidenziazioni con `setExtraSelections`, colori presi dalla palette del **tema attivo** (`Theme`): nel tema Moderno tinta e sottolineatura del colore di categoria, nel Minimal tinta più chiara e sottolineatura di 2 px nei colori della sua palette; bassa confidenza con sottolineatura tratteggiata; entità selezionata con bordo più scuro;
 - righe che contengono modifiche: leggera tinta di sfondo su tutta la riga (come RubyMine) e marcatore nel gutter.
 
 **`diff_view.py`** — `QSplitter` orizzontale con due `CodePane` (sinistra "Originale", destra "Anonimizzato"):
@@ -833,7 +837,13 @@ Ogni file ha `schema_version`; scrittura atomica (file temporaneo + `os.replace`
 3. Caricamento di `Resources` in un worker; al termine apertura di `MainWindow` e chiusura dello splash.
 4. Primo avvio: creazione della cartella dati e copia dei default.
 
-**Stile:** `styles.qss` sobrio e moderno (palette chiara, angoli arrotondati leggeri, spaziature coerenti, font di sistema Segoe UI), colori di categoria accessibili (contrasto verificato sul testo nero).
+**Temi** — due temi completi, entrambi da implementare, che seguono la bozza grafica (vedi riferimento in cima):
+- **Moderno (predefinito):** sfondo grigio chiarissimo, schede bianche con bordo sottile e angoli arrotondati, un solo colore principale blu, barra dei passi con cerchi numerati, diff con evidenziazioni **colorate per categoria** (colori della bozza, sottolineatura piena del colore pieno su sfondo tinta).
+- **Minimal:** scala di grigi e nero, molto spazio bianco, linee sottili al posto delle schede, passi come testo numerato (`01 Carica`), pulsante principale nero, campi con sola linea inferiore. Nel diff le evidenziazioni sono **colorate per categoria** ma in chiave sobria: sfondo con tinta molto chiara + sottolineatura di 2 px nel colore della categoria (Persone `#3b5bdb`, Luoghi `#2f855a`, Indirizzi `#7048e8`, Aziende `#b7791f`, Email/URL `#c2255c`, Numeri `#d9480f`, Identificativi `#0c8599`); legenda con quadratini del colore e conteggi; tooltip al passaggio del mouse con categoria e valore originale; bassa confidenza con sottolineatura puntinata nel colore della categoria, senza tinta.
+- `ui/theme.py`: classe `Theme` (nome, file QSS, palette delle evidenziazioni per categoria, colori del diff: righe modificate, gutter, selezione) e `ThemeManager` con `apply(theme)` che imposta il QSS sull'applicazione e notifica i widget personalizzati (`CodePane`, `CategoryLegend`, barra dei passi) tramite segnale `theme_changed`, perché ridisegnino evidenziazioni e colori.
+- **Selettore in basso a destra:** controllo a due voci nella barra di stato, presente in tutte le pagine del wizard. Il cambio è immediato (senza riavvio, senza perdere lo stato della sessione, mantenendo scroll e selezione nel diff) e viene salvato in `settings.json`; all'avvio si applica il tema salvato, `modern` se assente.
+- Font di sistema Segoe UI, testo del diff in Consolas; colori di categoria e grigi con contrasto ≥ 4.5:1 sul testo.
+- **Test (pytest-qt):** il cambio tema aggiorna il QSS e le evidenziazioni del diff; la scelta persiste dopo il riavvio; il cambio durante l'anteprima non altera le entità né la posizione di scroll.
 
 **Packaging (`packaging/anonimizzatore.spec`, `build.ps1`)**
 - PyInstaller **onedir**, `windowed`, icona, informazioni di versione Windows.
