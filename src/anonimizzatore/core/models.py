@@ -64,6 +64,14 @@ class CellType(StrEnum):
     EMPTY = "empty"
 
 
+class Gender(StrEnum):
+    """Genere di un nome proprio."""
+
+    MALE = "m"
+    FEMALE = "f"
+    UNKNOWN = "u"
+
+
 class Confidence(IntEnum):
     """Affidabilità di un riconoscimento."""
 

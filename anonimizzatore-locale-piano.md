@@ -85,6 +85,7 @@ anonimizzatore/
 │  ├─ splash.png
 │  └─ icon.ico
 ├─ scripts/
+│  ├─ download_sources.py      # scarica i sorgenti dei dizionari in _raw/ (unico uso della rete, solo sviluppo)
 │  ├─ build_dictionaries.py    # rigenera resources/dictionaries dai file sorgente
 │  └─ make_fixtures.py         # genera i documenti di test
 ├─ src/anonimizzatore/
