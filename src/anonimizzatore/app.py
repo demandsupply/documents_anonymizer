@@ -1,4 +1,4 @@
-"""Application bootstrap: network guard, logging, main window."""
+"""Avvio dell'applicazione: guardia di rete, logging, finestra principale."""
 
 from __future__ import annotations
 
@@ -14,25 +14,27 @@ MAX_LOG_MESSAGE = 300
 
 
 class NetworkDisabledError(RuntimeError):
-    """Raised by any attempt to open a network connection."""
+    """Sollevata da qualsiasi tentativo di aprire una connessione di rete."""
 
 
 _saved: dict[str, object] = {}
 
 
 def _blocked(*_args: object, **_kwargs: object) -> None:
+    """Solleva NetworkDisabledError al posto di qualsiasi chiamata di rete."""
     raise NetworkDisabledError("Le connessioni di rete sono disabilitate.")
 
 
 class _GuardedSocket(socket.socket):
-    """Stays a class so stdlib modules can still subclass socket.socket (e.g. ssl)."""
+    """Resta una classe, così i moduli standard (es. ssl) possono ancora estendere socket."""
 
     def __init__(self, *_args: object, **_kwargs: object) -> None:
+        """Rifiuta la creazione del socket."""
         _blocked()
 
 
 def install_network_guard() -> None:
-    """Replace socket.socket and socket.create_connection with blocking versions."""
+    """Sostituisce socket.socket e socket.create_connection con versioni che bloccano."""
     if _saved:
         return
     _saved["socket"] = socket.socket
@@ -42,7 +44,7 @@ def install_network_guard() -> None:
 
 
 def uninstall_network_guard() -> None:
-    """Restore the original functions (tests only)."""
+    """Ripristina le funzioni originali (solo per i test)."""
     if not _saved:
         return
     socket.socket = _saved.pop("socket")
@@ -50,9 +52,10 @@ def uninstall_network_guard() -> None:
 
 
 class TruncatingFilter(logging.Filter):
-    """Truncate every log message: defense in depth against logging document content."""
+    """Tronca ogni messaggio di log: difesa contro la registrazione accidentale di contenuti."""
 
     def filter(self, record: logging.LogRecord) -> bool:
+        """Accorcia il messaggio a MAX_LOG_MESSAGE caratteri; non scarta mai il record."""
         message = record.getMessage()
         if len(message) > MAX_LOG_MESSAGE:
             message = message[:MAX_LOG_MESSAGE] + "…[troncato]"
@@ -61,18 +64,19 @@ class TruncatingFilter(logging.Filter):
 
 
 def default_log_dir() -> Path:
+    """Restituisce la cartella %LOCALAPPDATA%\\AnonimizzatoreLocale\\logs."""
     base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
     return Path(base) / APP_DIR_NAME / "logs"
 
 
 def setup_logging(log_dir: Path | None = None) -> Path:
-    """Attach a rotating file handler (1 MB x 3) to the root logger; return the log path."""
+    """Collega al logger radice un log a rotazione (1 MB x 3) e ne restituisce il percorso."""
     log_dir = log_dir or default_log_dir()
     log_dir.mkdir(parents=True, exist_ok=True)
     log_file = log_dir / "app.log"
     handler = RotatingFileHandler(log_file, maxBytes=1_000_000, backupCount=3, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
-    # On the handler, not the logger: logger filters do not apply to child loggers' records.
+    # Sull'handler e non sul logger: i filtri del logger non valgono per i logger figli.
     handler.addFilter(TruncatingFilter())
     root = logging.getLogger()
     root.setLevel(logging.INFO)
@@ -81,7 +85,8 @@ def setup_logging(log_dir: Path | None = None) -> Path:
 
 
 def main() -> int:
-    install_network_guard()  # before any third-party import
+    """Avvia l'applicazione: guardia di rete, logging, finestra principale."""
+    install_network_guard()  # prima di qualsiasi import di librerie esterne
     setup_logging()
     from PySide6.QtWidgets import QApplication, QMainWindow
 

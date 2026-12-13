@@ -27,7 +27,7 @@ def test_socket_constructor_blocked(guard):
 
 
 def test_guard_keeps_socket_a_class(guard):
-    class Sub(socket.socket):  # stdlib modules (e.g. ssl) subclass socket.socket
+    class Sub(socket.socket):  # i moduli standard (es. ssl) estendono socket.socket
         pass
 
     assert issubclass(Sub, socket.socket)

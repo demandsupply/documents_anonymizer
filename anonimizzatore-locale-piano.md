@@ -14,7 +14,7 @@
    - nessuna chiamata di rete, in nessun modulo (niente `requests`, `urllib`, telemetria, controllo aggiornamenti);
    - **mai** scrivere nei log, nei messaggi d'errore o nei file temporanei il contenuto dei documenti o i valori riconosciuti. Nei log solo conteggi, categorie, nomi di file e posizioni (es. `blocco docx:p:42, categoria=persona`);
    - l'originale non viene mai modificato né sovrascritto.
-4. **Lingua:** identificatori, nomi di file e docstring del codice in **inglese**; testi dell'interfaccia e messaggi all'utente in **italiano**; documentazione (`README.md`) in italiano.
+4. **Lingua:** identificatori e nomi di file in **inglese**; **commenti e docstring in italiano** (ogni funzione e metodo ha una docstring di una riga che dice cosa fa); testi dell'interfaccia e messaggi all'utente in **italiano**; documentazione (`README.md`) in italiano.
 5. Quando il piano dice **"verificare"** (es. nomi di parametri di una libreria), controlla la documentazione della versione installata prima di scrivere il codice: non assumere API a memoria.
 6. Se una scelta del piano si rivela tecnicamente impraticabile, **non improvvisare un'alternativa importante**: descrivi il problema e proponi 1-2 opzioni all'utente.
 7. Le sezioni marcate **[UTENTE]** sono attività che richiedono l'utente (documenti reali, prova su Windows, download): segnalale quando ci arrivi.
