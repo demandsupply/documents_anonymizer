@@ -9,7 +9,7 @@ description = "Anonimizzatore locale di documenti (offline, senza modelli AI)"
 requires-python = ">=3.14"
 dependencies = [
     "PySide6-Essentials>=6.12",
-    "pymupdf>=1.26,<2",  # 2.x requires onnxruntime (ML): forbidden by the plan
+    "pymupdf-lite>=2.2,<3",  # official Artifex PyMuPDF without ML deps (pymupdf 2.x needs onnxruntime)
     "openpyxl>=3.1.5",
     "lxml>=6.0",
     "python-stdnum>=2.0",

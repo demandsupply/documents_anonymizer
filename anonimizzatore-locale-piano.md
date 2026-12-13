@@ -44,7 +44,7 @@ Scelte non coperte dal brainstorming, definite durante la stesura del piano e **
 |---|---|---|---|
 | Linguaggio | Python **3.14** | — | unica versione installata; tutte le dipendenze hanno ruote Windows per 3.14 |
 | UI | **PySide6-Essentials** | LGPL | solo moduli QtCore, QtGui, QtWidgets (niente Addons/WebEngine) |
-| PDF | **PyMuPDF `>=1.26,<2`** | AGPL | ok per uso personale; la serie 2.x richiede `onnxruntime` e `pymupdf_layout` (ML), quindi è esclusa |
+| PDF | **pymupdf-lite `>=2.2,<3`** | AGPL | PyMuPDF ufficiale Artifex senza dipendenze (il pacchetto `pymupdf` 2.x richiede `onnxruntime` e `pymupdf_layout`, cioè ML); si importa sempre come `import pymupdf`. Non installarlo insieme a `pymupdf`: scrivono la stessa cartella |
 | XLSX (lettura) | **openpyxl** | MIT | solo lettura/classificazione; la scrittura avviene a livello XML |
 | OOXML (scrittura) | **lxml** + `zipfile` | BSD | DOCX e XLSX modificati a livello XML per massima fedeltà |
 | Validazione identificativi | **python-stdnum** | LGPL | codice fiscale, P.IVA, IBAN, Luhn |
